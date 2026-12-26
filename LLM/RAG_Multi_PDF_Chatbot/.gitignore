@@ -3,5 +3,7 @@ __pycache__/
 .venv/
 venv/
 .env
+.env.*
+chroma_db/
 chromadb/
 *.pdf
