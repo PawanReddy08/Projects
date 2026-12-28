@@ -1,4 +1,4 @@
-
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import joblib
@@ -20,11 +20,15 @@ st.set_page_config(
 
 @st.cache_resource
 def load_model():
-    model = joblib.load("models/fraud_model.pkl")
-    threshold = joblib.load("models/threshold.pkl")
-    return model, threshold
+    BASE_DIR = Path(__file__).resolve().parent
 
-model, threshold = load_model()
+    model_path = BASE_DIR / "models" / "fraud_model.pkl"
+    threshold_path = BASE_DIR / "models" / "threshold.pkl"
+
+    model = joblib.load(model_path)
+    threshold = joblib.load(threshold_path)
+
+    return model, threshold
 
 # -------------------------------
 # CUSTOM CSS
