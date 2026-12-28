@@ -29,6 +29,7 @@ def load_model():
     threshold = joblib.load(threshold_path)
 
     return model, threshold
+model,threshold=load_model()
 
 # -------------------------------
 # CUSTOM CSS
